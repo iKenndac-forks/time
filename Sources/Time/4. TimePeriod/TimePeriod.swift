@@ -74,7 +74,7 @@ public struct TimePeriod<Smallest: Unit, Largest: Unit> {
     }
 }
 
-extension TimePeriod: Equatable {
+extension TimePeriod: Equatable where Largest == Era {
     
     /// Determine if two `TimePeriods` are equal.
     ///
@@ -82,12 +82,12 @@ extension TimePeriod: Equatable {
     /// - Parameter lhs: a `TimePeriod`
     /// - Parameter rhs: a `TimePeriod`
     public static func ==(lhs: TimePeriod, rhs: TimePeriod) -> Bool {
-        return lhs.region == rhs.region && lhs.dateComponents == rhs.dateComponents
+        return lhs.relation(to: rhs) == .equal
     }
     
 }
 
-extension TimePeriod: Hashable {
+extension TimePeriod: Hashable where Largest == Era {
     
     /// Compute the hash of a `TimePeriod`
     ///
@@ -99,7 +99,7 @@ extension TimePeriod: Hashable {
     
 }
 
-extension TimePeriod: Comparable {
+extension TimePeriod: Comparable where Largest == Era {
     
     /// Determine if one `TimePeriod` is greater than another `TimePeriod`.
     ///
@@ -108,7 +108,7 @@ extension TimePeriod: Comparable {
     /// - Parameter lhs: a `TimePeriod`
     /// - Parameter rhs: a `TimePeriod`
     public static func > (lhs: TimePeriod, rhs: TimePeriod) -> Bool {
-        return lhs.region == rhs.region && lhs.dateComponents.isGreaterThan(other: rhs.dateComponents)
+        return lhs.isAfter(rhs)
     }
     
     /// Determine if one `TimePeriod` is less than another `TimePeriod`.
@@ -118,7 +118,7 @@ extension TimePeriod: Comparable {
     /// - Parameter lhs: a `TimePeriod`
     /// - Parameter rhs: a `TimePeriod`
     public static func < (lhs: TimePeriod, rhs: TimePeriod) -> Bool {
-        return lhs.region == rhs.region && lhs.dateComponents.isLessThan(other: rhs.dateComponents)
+        return lhs.isBefore(rhs)
     }
     
 }
