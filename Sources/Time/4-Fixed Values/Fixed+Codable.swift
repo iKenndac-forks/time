@@ -27,6 +27,8 @@ extension Region: Codable {
     }
 }
 
+private let useBackwardCompatibleFormats: Bool = true
+
 extension Fixed: Codable {
 
     private enum CodingKeys: String, CodingKey {
@@ -79,7 +81,7 @@ private struct CodableLocale: Codable {
     func encode(to encoder: Encoder) throws {
         let standard = Locale.standard(locale.identifier)
         
-        if standard.isEquivalent(to: locale) {
+        if standard.isEquivalent(to: locale) && !useBackwardCompatibleFormats {
             var single = encoder.singleValueContainer()
             try single.encode(locale.identifier)
         } else {
@@ -110,7 +112,7 @@ private struct CodableTimeZone: Codable {
     func encode(to encoder: Encoder) throws {
         let standard = TimeZone.standard(timeZone.identifier)
         
-        if standard.isEquivalent(to: timeZone) {
+        if standard.isEquivalent(to: timeZone) && !useBackwardCompatibleFormats {
             var single = encoder.singleValueContainer()
             try single.encode(timeZone.identifier)
         } else {
@@ -145,7 +147,7 @@ private struct CodableCalendar: Codable {
     func encode(to encoder: Encoder) throws {
         let standard = Calendar.standard(calendar.identifier)
         
-        if standard.isEquivalent(to: calendar) {
+        if standard.isEquivalent(to: calendar) && !useBackwardCompatibleFormats {
             var single = encoder.singleValueContainer()
             // on Linux, Calendar.Identifier does not appear to be Codable
             // Also, encoding a Calendar.Identifier appears to include extra empty objects
